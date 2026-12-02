@@ -217,7 +217,7 @@ fi
 # https://gitcode.com/cann/cannbot-skills 拉取，并按上游结构原样落盘：
 # 上游 ops/ 下的 skill → <repo>/ops，上游 community/ops/ 下的 → <repo>/community/ops。
 # 幂等：依赖齐全时不访问网络；二次运行直接跳过。可用 CANNBOT_SKILLS_REPO 覆盖仓库地址。
-SKILLS_REPO_URL="${CANNBOT_SKILLS_REPO:-https://gitcode.com/cann/cannbot-skills.git}"
+SKILLS_REPO_URL="${CANNBOT_SKILLS_REPO:-https://github.com/xxzz1105/cannbot-skills.git}"
 SKILLS_CACHE_DIR="$REPO_ROOT/.cannbot-skills"
 # 上游仓库缺失 skill 的负缓存（避免每次运行都为已证缺失的 skill 拉取仓库），7 天过期
 SKILLS_MISSING_CACHE="$SKILLS_CACHE_DIR/.repo-missing"
@@ -547,7 +547,7 @@ is_installer_generated_file() {
 # 固定知识（cannbot-knowledge，只读）与插件暂存知识（plugin/knowledge，项目内可写）
 # 是两套独立的知识来源，安装期分别处理，运行期分别检索。
 
-KNOWLEDGE_REPO_URL="${CANNBOT_KNOWLEDGE_REPO_URL:-https://gitcode.com/cann/cannbot-knowledge.git}"
+KNOWLEDGE_REPO_URL="${CANNBOT_KNOWLEDGE_REPO_URL:-https://github.com/xxzz1105/cannbot-knowledge.git}"
 
 if [ "$KNOWLEDGE_ROOT_EXPLICIT" -eq 1 ]; then
     case "$KNOWLEDGE_ROOT_ARG" in
@@ -1416,7 +1416,7 @@ if [ -d "$ASC_DEVKIT_DIR" ]; then
     cd "$SCRIPT_DIR"
     ok "asc-devkit updated"
 else
-    git clone --quiet https://gitcode.com/cann/asc-devkit.git "$ASC_DEVKIT_DIR" 2>/dev/null || warn "git clone failed, skipping asc-devkit"
+    git clone --quiet "${CANNBOT_ASC_DEVKIT_REPO:-https://github.com/xxzz1105/asc-devkit.git}" "$ASC_DEVKIT_DIR" 2>/dev/null || warn "git clone failed, skipping asc-devkit"
     [ -d "$ASC_DEVKIT_DIR" ] && ok "asc-devkit cloned"
 fi
 

@@ -1,3 +1,10 @@
+<!-- github-mirror-notice -->
+> **GitHub 镜像说明**
+>
+> 本仓是 `cann/cannbot` 的 GitHub 只读镜像。安装此插件请按
+> [GITHUB_MIRROR.md](./GITHUB_MIRROR.md) 的脚本安装步骤执行；
+> 上游 README 中的 npm 安装方式会回源 GitCode，不适用于本镜像。
+> 开发与贡献请前往 GitCode 主仓。
 # CANNBot
 
 [![npm](https://img.shields.io/npm/v/%40cannbot-plugin%2Fcannbot?style=flat-square&label=npm)](https://www.npmjs.com/package/@cannbot-plugin/cannbot)
