@@ -704,6 +704,7 @@ setup_fixed_knowledge() {
     if bash "$KNOWLEDGE_DIR/install.sh" "$1" "$stage" consumer \
         --knowledge-root "$KNOWLEDGE_DIR" \
         --skip-repository-update \
+        --skip-resources \
         ${KNOWLEDGE_PLATFORM:+--platform "$KNOWLEDGE_PLATFORM"} >"$log" 2>&1; then
         install_ok=true
     else
