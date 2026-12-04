@@ -1,71 +1,150 @@
-<!-- github-mirror-notice -->
-> **GitHub 镜像说明**
->
-> 本仓是 `cann/cannbot` 的 GitHub 只读镜像。安装此插件请按
-> [GITHUB_MIRROR.md](./GITHUB_MIRROR.md) 的脚本安装步骤执行；
-> 上游 README 中的 npm 安装方式会回源 GitCode，不适用于本镜像。
-> 开发与贡献请前往 GitCode 主仓。
-# CANNBot
+# CANNBot · tilelang2ascendc-ops-generator（GitHub 镜像）
 
-[![npm](https://img.shields.io/npm/v/%40cannbot-plugin%2Fcannbot?style=flat-square&label=npm)](https://www.npmjs.com/package/@cannbot-plugin/cannbot)
+本仓库是 [cann/cannbot](https://gitcode.com/cann/cannbot) 的 GitHub 只读镜像。
+当前 GitHub 侧**仅面向 OpenCode**，用于浏览、安装和验证
+[`tilelang2ascendc-ops-generator`](plugins-community/tilelang2ascendc-ops-generator)
+算子生成插件；仓内其他插件和内容随上游镜像存在，但不在 GitHub 提供支持。
 
-## 🚀 概述
+- 上游开发、Issue、PR：[GitCode `cann/cannbot`](https://gitcode.com/cann/cannbot)
+- 镜像差异与同步说明：[GITHUB_MIRROR.md](GITHUB_MIRROR.md)
+- 插件详细说明（上游）：[quickstart.md](plugins-community/tilelang2ascendc-ops-generator/quickstart.md)
+- 当前镜像版本：见 [Releases](https://github.com/xxzz1105/cannbot-opencode/releases)
 
-CANNBot 是 [CANN](https://hiascend.com/software/cann) 社区的 Infra 智能体层，用 Agent 完成 AscendC/PyPTO/TileLang/Triton 等各类语言的算子开发、模型迁移与推理优化，并延伸至图模式、Runtime 等更多 CANN 开发场景。
+> 请勿使用上游 README 中的 npm 安装命令：它会回源 GitCode，不适用于本镜像。
+> GitHub 侧请使用下面的脚本安装方式。
 
-本仓（cannbot）是其应用仓与用户入口，提供工作流编排与场景插件；仓群还包括 [cannbot-skills](https://gitcode.com/cann/cannbot-skills)、[cannbot-knowledge](https://gitcode.com/cann/cannbot-knowledge)、[cannbot-dsl](https://gitcode.com/cann/cannbot-dsl)、[cann-bench](https://gitcode.com/cann/cann-bench)、[cannbot-sentry](https://gitcode.com/cann/cannbot-sentry) 等仓库，结构如下。
+## 插件能力
 
-![CANNBot 仓群结构](docs/figures/cannbot-repo-map.png)
+`tilelang2ascendc-ops-generator` 在 OpenCode 中按 7 个 Phase 自动完成 Ascend C
+算子开发：
 
-## ⚡ 快速开始
-
-### npm 安装
-
-```bash
-npx @cannbot-plugin/cannbot@latest install ${plugin} --tool ${tool}
+```text
+Phase 0  参数确认 + 平台识别
+Phase 1  环境准备 + 工程初始化
+Phase 2  Case 精简
+Phase 3  设计表达（TileLang / 直接调用）
+Phase 4  AscendC 生成与验证
+Phase 5  性能分析
+Phase 6  全量验证
+Phase 7  Trace 记录 + 知识演进
 ```
 
-### 源码安装
+## 安装
+
+### 前置条件
+
+- 已安装 [OpenCode](https://opencode.ai)；
+- `git`、`bash`、`python3`（知识安装要求 Python ≥ 3.10）；
+- 生成、编译、运行算子需要 CANN Toolkit（建议 ≥ 9.0.0）与 NPU；
+  **仅安装插件不需要 CANN**；
+- 能访问 GitHub。安装过程不会访问 gitcode.com。
+
+### 1. 克隆镜像（含子模块）
 
 ```bash
-git clone --recurse-submodules --shallow-submodules https://gitcode.com/cann/cannbot.git
-cd cannbot/plugins-official/${plugin}
-bash init.sh project "${tool}" "/absolute/path/to/your-project"
+git clone --recurse-submodules --shallow-submodules \
+  https://github.com/xxzz1105/cannbot-opencode.git ~/cannbot-opencode
 ```
 
-`${plugin}`：插件名称，见[官方插件](#官方插件)，例如 `ops-direct-invoke`。
+### 2. 安装到算子工程
 
-`${tool}`：客户端，可选 `opencode`、`codex`、`claude`、`trae`、`dsh`、`codearts`。 源码安装时，将示例路径换成目标项目的绝对路径。对于使用通用 `init.sh` 入口的插件，省略客户端和路径时默认安装到 CANNBot 源码仓根目录，客户端为 OpenCode。
+```bash
+cd /path/to/your/operator-project
+bash ~/cannbot-opencode/plugins-community/tilelang2ascendc-ops-generator/init.sh \
+  project opencode
+```
 
-## 📦 官方插件
+默认安装到当前目录；也可以显式指定目标：
 
-| 插件 | 能力 |
+```bash
+bash ~/cannbot-opencode/plugins-community/tilelang2ascendc-ops-generator/init.sh \
+  project opencode /path/to/your/operator-project
+```
+
+全局安装：
+
+```bash
+bash ~/cannbot-opencode/plugins-community/tilelang2ascendc-ops-generator/init.sh \
+  global opencode
+```
+
+安装成功时健康检查输出 `All checks passed`。
+
+### 3. 启动
+
+```bash
+cd /path/to/your/operator-project
+opencode
+```
+
+输入示例：
+
+```text
+生成ascendC算子，npu=0，算子描述文件为 /path/to/op.py，输出到 /path/to/output/
+```
+
+## 知识库说明
+
+默认安装固定知识库 `cannbot-knowledge`（从 GitHub 镜像克隆到
+`~/cannbot-opencode/vendor/cannbot-knowledge`），并在本地构建检索索引。
+
+GitHub 镜像使用**离线知识模式**：不恢复官方文档归档和固定 commit 源码快照
+（该步骤会访问 GitCode / 华为 OBS）。知识检索、问答和 Phase 7 知识演进不受影响；
+知识卡中的本地源码/文档链接不可用。
+
+```bash
+INIT=~/cannbot-opencode/plugins-community/tilelang2ascendc-ops-generator/init.sh
+
+# 跳过知识安装
+bash "$INIT" project opencode --no-knowledge
+
+# 更新已有知识库（git pull --ff-only，并校验/重建索引）
+bash "$INIT" project opencode --knowledge-update
+
+# 使用已有的知识 checkout
+bash "$INIT" project opencode --knowledge-root /path/to/cannbot-knowledge
+```
+
+需要完整源码/文档证据时，在能访问 GitCode / OBS 的环境执行：
+
+```bash
+bash ~/cannbot-opencode/vendor/cannbot-knowledge/get_resources.sh --all
+```
+
+## 安装产物
+
+项目级安装会在目标工程生成：
+
+```text
+.opencode/
+├── AGENTS.md
+├── agents/
+├── hooks/
+├── knowledge/
+├── plugin/
+├── skills/
+└── workflows/
+```
+
+同时把 `asc-devkit` 链接到工程根目录。
+
+## 仓库关系
+
+| 仓库 | 用途 |
 |------|------|
-| [`ops-direct-invoke`](plugins-official/ops-direct-invoke/) | Ascend C 直调算子开发：以 `<<<>>>` 直接调用核函数的方式接入 |
-| [`ops-direct-invoke-flash`](plugins-official/ops-direct-invoke-flash/) | Ascend C 核函数从零构建：从 CPU 函数、公式、代码片段或文本描述出发，端到端构建并验证核函数；Ascend950 / `dav-3510` 走原生 `AscendC::Reg` 路径 |
-| [`ops-registry-invoke`](plugins-official/ops-registry-invoke/) | Ascend C 注册算子开发：经 ACLNN / GEIR 接入框架，以标准算子形式调用 |
-| [`torch-compile`](plugins-official/torch-compile/) | PyTorch torch.compile 图模式编排：npugraph_ex 配置、脚本迁移、故障诊断、性能优化与自定义算子入图 |
-| [`model-infer-optimize`](plugins-official/model-infer-optimize/) | NPU 模型迁移、精度对齐与推理性能优化 |
-| [`hccl-op-generator`](plugins-official/hccl-op-generator/) | HCCL AICPU/CCU 标准通信算子开发，四 Agent 状态机工作流 |
-| [`triton-op-generator`](plugins-official/triton-op-generator/) | Triton-Ascend 算子代码生成与优化（Phase 0-7 直接执行模式），知识卡片由 cannbot-knowledge 知识库供给 |
-| [`catlass-op-generator`](plugins-official/catlass-op-generator/) | CATLASS C++ 算子开发，基于模板组件生成矩阵计算、注意力等算子，并验证精度与性能 |
-| [`ops-perf-optimize`](plugins-official/ops-perf-optimize/) | AscendC 算子端到端性能调优：五阶段工作流（基线评估、前处理、诊断分析、实施验证、后处理），工程剥离和恢复，含精度门禁、泛化调优与逐 case 防退化 |
-| [`tilelang-op-orchestrator`](plugins-official/tilelang-op-orchestrator/) | TileLang 算子开发：按本机芯片路由到独立的 Ascend910 / Ascend950 工作流，涵盖设计、生成、测试、性能调优与代码检视 |
-| [`pypto-op-orchestrator`](plugins-official/pypto-op-orchestrator/) | PyPTO 算子开发：7 阶段状态机（生成+调优/仅调优两个 harness 工作流），Skills/hooks 安装时从 cannbot-skills 仓拉取并即时软链 |
+| [`cannbot-opencode`](https://github.com/xxzz1105/cannbot-opencode) | 本仓，上游 `cann/cannbot` 的 GitHub 镜像 |
+| [`cannbot-skills`](https://github.com/xxzz1105/cannbot-skills) | Skills 镜像（本仓子模块） |
+| [`cannbot-knowledge`](https://github.com/xxzz1105/cannbot-knowledge) | 固定知识库镜像 |
+| [`asc-devkit`](https://github.com/xxzz1105/asc-devkit) | Ascend C 开发套件镜像 |
 
-## 🧩 社区插件
+## 只读镜像约定
 
-社区插件属实验孵化性质，清单与完整介绍见 [社区插件介绍](docs/community-plugins.md)。
+- `master` 由同步脚本维护，请勿直接提交；
+- GitHub 侧验证请使用 `validate/*` 分支；
+- 开发与贡献请前往 GitCode 主仓；
+- 同一上游版本下，镜像只修改了下载地址、子模块路径和 README，移除了评测语料子模块，
+  并采用知识离线模式；插件生成逻辑与上游一致。
 
-## 📖 文档
+## 许可证
 
-- [插件安装与工作流](script/docs/cannbot-workflows.md)
-- [社区插件介绍](docs/community-plugins.md)
-- [仓库架构与维护](docs/repository-guide.md)
-- [插件目录说明](plugins-official/README.md)
-- [npm 构建与发布](script/README.md)
-
-## 💬 相关信息
-
-- [问题反馈](https://gitcode.com/cann/cannbot/issues)
-- [许可证](LICENSE)
+与上游一致，详见 [LICENSE](LICENSE)。
