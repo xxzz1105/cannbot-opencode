@@ -38,22 +38,19 @@ Phase 7  Trace 记录 + 知识演进
 ### 1. 安装
 
 ```bash
-git clone --recurse-submodules --shallow-submodules \
-  https://github.com/xxzz1105/cannbot-opencode.git ~/cannbot-opencode
+git clone --recurse-submodules --shallow-submodules https://github.com/xxzz1105/cannbot-opencode.git ~/cannbot-opencode
 ```
 
 项目级安装：
 ```bash
 cd /path/to/your/operator-project
-bash ~/cannbot-opencode/plugins-community/tilelang2ascendc-ops-generator/init.sh \
-  project opencode
+bash ~/cannbot-opencode/plugins-community/tilelang2ascendc-ops-generator/init.sh project opencode
 ```
 
 全局安装：
 
 ```bash
-bash ~/cannbot-opencode/plugins-community/tilelang2ascendc-ops-generator/init.sh \
-  global opencode
+bash ~/cannbot-opencode/plugins-community/tilelang2ascendc-ops-generator/init.sh global opencode
 ```
 
 安装成功时健康检查输出 `All checks passed`。
